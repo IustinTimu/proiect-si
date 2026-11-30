@@ -1,0 +1,4 @@
+fastmcp>=4,<5
+openai>=3
+python-dotenv
+pytest
