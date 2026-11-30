@@ -36,3 +36,12 @@ def test_diacritice_si_majuscule(tmp_path):
     f = tmp_path / "d.csv"
     f.write_text("cod_linie,descriere,unitate,numar,cost_unitar\n5.1,CONVENTIE CIVILA trainer,contract,1,1000\n", encoding="utf-8")
     assert "R4" in [i["regula"] for i in verifica(citeste(f))["incalcari"]]
+@pytest.mark.parametrize("t", ["1,234.50", "1.23,5"])
+def test_numar_ro_respinge_format_ambiguu(t):
+    with pytest.raises(ValueError): numar_ro(t)
+def test_exact_40_la_suta_nu_e_incalcare(tmp_path):
+    f = tmp_path / "e.csv"
+    f.write_text("cod_linie,descriere,unitate,numar,cost_unitar\n1.1,Catering,contract,1,1.8\n5.1,Trainer SRL,contract,1,1.2\n", encoding="utf-8")
+    v = verifica(citeste(f))
+    assert v["total"] == 3 and "R2" not in [i["regula"] for i in v["incalcari"]]
+    assert v["marje"]["maxim_in_afara_dezvoltarii"] == 0

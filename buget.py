@@ -30,7 +30,9 @@ class BugetInvalid(ValueError):
 
 def numar_ro(text: str) -> float:
     t = text.strip().replace(" ", "").replace(" ", "")
-    if "," in t:  # virgula e separator zecimal, punctul e de mii
+    if "," in t:  # virgula e separator zecimal, punctul doar de mii
+        if not re.fullmatch(r"(\d{1,3}(\.\d{3})+|\d+),\d+", t):
+            raise ValueError(f"număr invalid: {text!r}")
         t = t.replace(".", "").replace(",", ".")
     if not re.fullmatch(r"\d+(\.\d+)?", t):
         raise ValueError(f"număr invalid: {text!r}")
@@ -78,7 +80,7 @@ def verifica(linii: list[dict]) -> dict:
     incalcari, avertismente = [], []
     if total > PLAFON:
         incalcari.append({"regula": "R1", "linie": None, "detalii": f"Totalul {total} depășește plafonul de {PLAFON}."})
-    if sub[5] < PROCENT_DEZVOLTARE * total:
+    if round(sub[5] - PROCENT_DEZVOLTARE * total, 2) < 0:
         incalcari.append({"regula": "R2", "linie": None,
                           "detalii": f"Categoria 5 are {sub[5]} ({round(100 * sub[5] / total, 2)}%), sub minimul de 40% din {total}."})
     for l in linii:
@@ -101,7 +103,7 @@ def verifica(linii: list[dict]) -> dict:
         "procent_dezvoltare": round(100 * sub[5] / total, 2) if total else 0.0,
         "incalcari": incalcari,
         "avertismente": avertismente,
-        "marje": {"pana_la_plafon": max(0, PLAFON - total),
-                  "maxim_in_afara_dezvoltarii": max(0, min(sub[5] / PROCENT_DEZVOLTARE - total, PLAFON - total))},
+        "marje": {"pana_la_plafon": round(max(0, PLAFON - total), 2),
+                  "maxim_in_afara_dezvoltarii": round(max(0, min(sub[5] / PROCENT_DEZVOLTARE - total, PLAFON - total)), 2)},
         "ok": not incalcari,
     }
