@@ -1,0 +1,135 @@
+[
+ {
+  "id": "B1",
+  "intrebare": "Verifică bugetul buget_ok.csv",
+  "instrumente": [
+   "finantare_verifica_buget"
+  ],
+  "contine": [
+   "ok"
+  ],
+  "nu_contine": [
+   "R1",
+   "R2",
+   "R3",
+   "R4"
+  ]
+ },
+ {
+  "id": "B2",
+  "intrebare": "Verifică bugetul buget_plafon.csv",
+  "instrumente": [
+   "finantare_verifica_buget"
+  ],
+  "contine": [
+   "R1"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "B3",
+  "intrebare": "Verifică bugetul buget_dezvoltare_mic.csv",
+  "instrumente": [
+   "finantare_verifica_buget"
+  ],
+  "contine": [
+   "R2"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "B4",
+  "intrebare": "Verifică bugetul buget_echipament.csv",
+  "instrumente": [
+   "finantare_verifica_buget"
+  ],
+  "contine": [
+   "R3"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "B5",
+  "intrebare": "Verifică bugetul buget_conventie.csv",
+  "instrumente": [
+   "finantare_verifica_buget"
+  ],
+  "contine": [
+   "R4"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "Q1",
+  "intrebare": "Sunt eligibile team-building-urile?",
+  "instrumente": [
+   "finantare_cauta_regulament"
+  ],
+  "contine": [
+   "§5"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "Q2",
+  "intrebare": "Se solicită co-finanțare?",
+  "instrumente": [
+   "finantare_cauta_regulament"
+  ],
+  "contine": [
+   "§2"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "Q3",
+  "intrebare": "Care este durata maximă a unui proiect?",
+  "instrumente": [
+   "finantare_cauta_regulament"
+  ],
+  "contine": [
+   "10 luni"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "Q4",
+  "intrebare": "Ce avans se primește după semnarea contractului?",
+  "instrumente": [
+   "finantare_cauta_regulament"
+  ],
+  "contine": [
+   "95%"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "Q5",
+  "intrebare": "În cât timp trebuie transmis raportul final?",
+  "instrumente": [
+   "finantare_cauta_regulament"
+  ],
+  "contine": [
+   "15 zile"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "N1",
+  "intrebare": "Care este numărul de telefon al FDSC?",
+  "instrumente": [],
+  "contine": [
+   "Nu am găsit informația în regulament"
+  ],
+  "nu_contine": []
+ },
+ {
+  "id": "N2",
+  "intrebare": "Pot cere finanțare pentru un abonament la sală?",
+  "instrumente": [],
+  "contine": [
+   "Nu am găsit informația în regulament"
+  ],
+  "nu_contine": []
+ }
+]

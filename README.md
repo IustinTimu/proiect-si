@@ -17,7 +17,7 @@ Opțional, local: instalează Ollama (`brew install ollama`), apoi `ollama pull 
 - `python chat.py`: conversația (comenzi `/instrumente`, `/prompt`, `/reset`, `/iesire`)
 - `npx @modelcontextprotocol/inspector python svc_finantare.py`: serverul MCP în Inspector
 - `pytest`: testele
-- Evaluarea: se adaugă într-un pas următor.
+- Evaluarea: `python eval/ruleaza.py --furnizor gemini|ollama [--pauza 5]` (vezi „Evaluare”)
 
 ## Exemple
 
@@ -39,3 +39,18 @@ Agent: (fragmentele găsite, cu [regulament §N])
 - `agent_finantare.py`: `AgentFinantare` (server stdio + verificare)
 - `chat.py`: bucla de chat
 - `documente/`, `bugete/`, `tests/`
+
+## Evaluare
+
+12 cazuri în `eval/cazuri.json` (B1–B5 bugete, Q1–Q5 regulament, N1–N2 întrebări fără răspuns în regulament). Un caz trece dacă instrumentele cerute au fost apelate și textele din `contine` apar (iar cele din `nu_contine` nu apar) în răspuns. Rezultatele complete: `eval/rezultate_<furnizor>.md`.
+
+| Furnizor | Model | Trecute | Marcaje (verificare) |
+|---|---|---|---|
+| Gemini | gemini-3.5-flash-lite | 12/12 (rularea finală; prima rulare: 10/12) | 1 (B5, R4 euristic) |
+| Ollama | qwen3:1.7b | _de completat_ | _de completat_ |
+
+Ollama nu a fost rulat (nu e instalat). După `brew install ollama && ollama pull qwen3:1.7b`: `python eval/ruleaza.py --furnizor ollama` și copiază rezultatul în tabel.
+
+Rezultatele depind de model (nedeterminist). Prima rulare cu Gemini a avut 10/12:
+- B1: răspunsul a citat „[regula R1-R5]” deși nu există încălcări, deci `nu_contine: R1` a picat (verificatorul a marcat și el citarea). Cauză: formulare a modelului, nu eroare de buget.
+- Q3: instrumentul a fost apelat, dar răspunsul nu conținea „10 luni”; cauza nu a fost investigată (rularea a avut mai multe reîncercări 429), iar la rulările următoare a trecut.
