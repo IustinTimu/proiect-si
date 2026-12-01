@@ -45,3 +45,10 @@ def test_exact_40_la_suta_nu_e_incalcare(tmp_path):
     v = verifica(citeste(f))
     assert v["total"] == 3 and "R2" not in [i["regula"] for i in v["incalcari"]]
     assert v["marje"]["maxim_in_afara_dezvoltarii"] == 0
+
+
+def test_buget_real_asus():
+    # bugetul real BRD HUB START al asociației: 39,91% dezvoltare și două echipamente de fix 5.000 lei
+    v = verifica(citeste(B / "buget_asus_real.csv"))
+    assert v["total"] == 74890 and v["procent_dezvoltare"] == 39.91
+    assert [(i["regula"], i["linie"]) for i in v["incalcari"]] == [("R2", None), ("R3", "2.1"), ("R3", "2.2")]

@@ -42,7 +42,7 @@ Agent: (fragmentele găsite, cu [regulament §N])
 
 ## Evaluare
 
-12 cazuri în `eval/cazuri.json` (B1–B5 bugete, Q1–Q5 regulament, N1–N2 întrebări fără răspuns în regulament). Un caz trece dacă instrumentele cerute au fost apelate și textele din `contine` apar (iar cele din `nu_contine` nu apar) în răspuns. Rezultatele complete: `eval/rezultate_<furnizor>.md`.
+13 cazuri în `eval/cazuri.json` (B1–B5 bugete inventate, B6 bugetul real BRD al asociației, transcris în `bugete/buget_asus_real.csv`, Q1–Q5 regulament, N1–N2 întrebări fără răspuns în regulament). Un caz trece dacă instrumentele cerute au fost apelate și textele din `contine` apar (iar cele din `nu_contine` nu apar) în răspuns. Rezultatele complete: `eval/rezultate_<furnizor>.md`.
 
 | Furnizor | Model | Trecute | Marcaje (verificare) |
 |---|---|---|---|
