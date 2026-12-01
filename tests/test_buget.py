@@ -27,7 +27,7 @@ def test_conventie_si_amenda():
 def test_format_aduna_toate_problemele():
     with pytest.raises(BugetInvalid) as e: citeste(B / "buget_format.csv")
     assert len(e.value.probleme) == 2 and all(p.startswith("R6:") for p in e.value.probleme)
-@pytest.mark.parametrize("t,v", [("1234", 1234), ("1234.5", 1234.5), ("1234,5", 1234.5), ("1.234,50", 1234.5), ("44 000", 44000), ("44.000", 44000), ("1.234.567", 1234567)])
+@pytest.mark.parametrize("t,v", [("1234", 1234), ("1234.5", 1234.5), ("1234,5", 1234.5), ("1.234,50", 1234.5), ("44 000", 44000), ("44.000", 44000), ("1.234.567", 1234567), ("123,500", 123.5), ("1,234", 1.234), ("0,125", 0.125), ("12,345", 12.345)])
 def test_numar_ro(t, v): assert numar_ro(t) == v
 def test_buget_gol(tmp_path):
     f = tmp_path / "g.csv"; f.write_text("cod_linie,descriere,unitate,numar,cost_unitar\n", encoding="utf-8")
