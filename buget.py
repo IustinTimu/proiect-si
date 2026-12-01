@@ -34,6 +34,8 @@ def numar_ro(text: str) -> float:
         if not re.fullmatch(r"(\d{1,3}(\.\d{3})+|\d+),\d+", t):
             raise ValueError(f"număr invalid: {text!r}")
         t = t.replace(".", "").replace(",", ".")
+    if "," not in t and re.fullmatch(r"\d{1,3}(\.\d{3})+", t):  # 44.000 = mii
+        t = t.replace(".", "")
     if not re.fullmatch(r"\d+(\.\d+)?", t):
         raise ValueError(f"număr invalid: {text!r}")
     return float(t)

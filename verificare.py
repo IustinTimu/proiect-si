@@ -40,7 +40,7 @@ def verifica_raspuns(raspuns: str, rezultate: list[str]) -> list[str]:
         patern = rf"§\s*{n}\b" if sim == "§" else rf"\bR{n}\b"
         if not re.search(patern, text_rez):
             marcaje.append(f"Citarea {sim}{n} nu apare în rezultatele consultate.")
-    for prop in re.split(r"(?<=[.!?])\s+|\n", raspuns):
+    for prop in re.split(r"(?<=[.!?])\s+(?!\[)|\n", raspuns):
         p = norm(prop)
         if _VERDICT.search(p) and not _SURSA.search(p):
             marcaje.append(f"Verdict fără sursă citată: „{prop.strip()}”")

@@ -15,7 +15,7 @@ Opțional, local: instalează Ollama (`brew install ollama`), apoi `ollama pull 
 ## Rulare
 
 - `python chat.py`: conversația (comenzi `/instrumente`, `/prompt`, `/reset`, `/iesire`)
-- `npx @modelcontextprotocol/inspector python svc_finantare.py`: serverul MCP în Inspector
+- `npx @modelcontextprotocol/inspector --web --protocol-era modern python svc_finantare.py`: serverul MCP în Inspector
 - `pytest`: testele
 - Evaluarea: `python eval/ruleaza.py --furnizor gemini|ollama [--pauza 5]` (vezi „Evaluare”)
 

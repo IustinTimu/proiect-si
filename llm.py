@@ -7,7 +7,7 @@ import os
 import time
 
 from dotenv import load_dotenv
-from openai import APIStatusError, OpenAI
+from openai import APIConnectionError, APIStatusError, OpenAI
 
 load_dotenv()
 
@@ -74,6 +74,12 @@ def create_chat(client, retries=3, **kwargs):
                 delay *= 2
             else:
                 raise
+        except APIConnectionError as e:  # include APITimeoutError
+            if attempt >= retries:
+                raise
+            print(f"[conector] {type(e).__name__}; reîncerc peste {delay} s...")
+            time.sleep(delay)
+            delay *= 2
 
 
 def alege_furnizor(lista: list[str]) -> str:

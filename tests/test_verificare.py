@@ -13,6 +13,10 @@ def test_cifra_inventata():
     assert len(m) == 1 and "52" in m[0]
 
 
+def test_citare_dupa_punct():
+    assert verifica_raspuns('Trainerul nu este eligibil. [regulament §6]', ['{"sectiune": "§6"}']) == []
+
+
 def test_verdict_fara_sursa():
     assert len(verifica_raspuns("Trainerul cu convenție civilă nu este eligibil.", REZ)) == 1
 
